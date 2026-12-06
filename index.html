@@ -9,14 +9,14 @@
 html,body{height:100%;margin:0;padding:0}
 body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 .wrap{padding:1.5vw 1.8vw;height:100%;box-sizing:border-box}
-.top{height:9vh;overflow:hidden}
+.top{height:5.4vw;overflow:hidden}
 .clock{float:left;font-size:5vw;font-weight:300;line-height:1;margin-right:2vw}
 .date{float:left;font-size:2vw;color:#93a1ae;padding-top:.5vw}
 .date b{display:block;color:#f2f5f7;font-weight:600}
 .mon{float:right;text-align:right;font-size:3vw;font-weight:600;line-height:1}
 .mon span{display:block;font-size:1.6vw;color:#93a1ae;font-weight:400;margin-top:.3vw}
 table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
-table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:3vh}
+table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
 table.g td{vertical-align:top;padding:.5vw .6vw;border-radius:.7vw;background:#1c2630;overflow:hidden}
 table.g td.we{background:#202b36}
 table.g td.out{background:#151d25}
@@ -96,9 +96,11 @@ function render(){
   var offset=(first.getDay()+6)%7;
   var start=addDays(first,-offset);
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
-  var maxLines=weeks>5?2:3;
-  var ch=Math.floor(((84-3-(weeks+1)*0.9)/weeks-1.6)*10)/10;
-  var html='<table class="g" style="height:84vh"><tr>';
+  var W=window.innerWidth||document.documentElement.clientWidth, H=window.innerHeight||document.documentElement.clientHeight;
+  var u=W/100;
+  var tableH=H-3*u-5.4*u-8;
+  var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks-1.0*u);
+  var html='<table class="g" style="height:'+tableH+'px"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
   html+='</tr>';
   for(var w=0;w<weeks;w++){
@@ -109,22 +111,36 @@ function render(){
       if(d.getDay()===0||d.getDay()===6)cls+=" we";
       if(dk===tk)cls+=" today";
       var list=byDay[dk]||[], body="";
-      var shown=list.length>maxLines?maxLines-1:list.length;
+      var shown=list.length;
       for(var j=0;j<shown;j++){
         var ev=list[j], ad=ev.time==="All day";
         var past=(dk<tk)||(dk===tk&&!ad&&(ev.end||ev.time)<nowKey);
         body+='<div class="e'+(ad?' ad':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
       }
       if(list.length>shown){body+='<div class="more">+'+(list.length-shown)+' more</div>'}
-      html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'vh"><div class="num">'+d.getDate()+'</div>'+body+'</div></td>';
+      html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'px"><div class="num">'+d.getDate()+'</div>'+body+'</div></td>';
     }
     html+='</tr>';
   }
   html+='</table>';
   document.getElementById("grid").innerHTML=html;
+  var cells=document.getElementsByClassName("cell");
+  for(var c=0;c<cells.length;c++){
+    var cell=cells[c], hidden=0, more=null;
+    while(cell.scrollHeight>cell.clientHeight+1){
+      var es=cell.getElementsByClassName("e");
+      if(es.length<=1)break;
+      var last=es[es.length-1];
+      last.parentNode.removeChild(last);
+      hidden++;
+      if(!more){more=document.createElement("div");more.className="more";cell.appendChild(more)}
+      more.innerHTML="+"+hidden+" more";
+    }
+  }
 }
 render();
 setInterval(render,15000);
+window.onresize=render;
 </script>
 </body>
 </html>
