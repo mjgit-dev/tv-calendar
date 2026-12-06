@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Calendar</title>
+<title>TV Kalendar v4</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
 body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 .wrap{padding:1.5vw 1.8vw;height:100%;box-sizing:border-box}
-.top{height:5.4vw;overflow:hidden}
-.clock{float:left;font-size:5vw;font-weight:300;line-height:1;margin-right:2vw}
-.date{float:left;font-size:2vw;color:#93a1ae;padding-top:.5vw}
-.date b{display:block;color:#f2f5f7;font-weight:600}
-.mon{float:right;text-align:right;font-size:3vw;font-weight:600;line-height:1}
-.mon span{display:block;font-size:1.6vw;color:#93a1ae;font-weight:400;margin-top:.3vw}
+.top{height:3.4vw;overflow:hidden;white-space:nowrap}
+.clock{float:left;font-size:2.5vw;font-weight:600;line-height:1;margin-right:1.4vw}
+.date{float:right;text-align:right;font-size:2.5vw;line-height:1;color:#93a1ae}
 table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
 table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
 table.g td{vertical-align:top;padding:.5vw .6vw;border-radius:.7vw;background:#1c2630;overflow:hidden}
@@ -41,7 +38,6 @@ td.today .more{color:#1a1204}
   <div class="top">
     <div class="clock" id="clock">--:--</div>
     <div class="date" id="date"></div>
-    <div class="mon" id="mon"></div>
   </div>
   <div id="grid"></div>
 </div>
@@ -73,9 +69,9 @@ var EVENTS = [
 ];
 function tl(e){return e.end?e.time+"\u2013"+e.end:e.time}
 function info(e){return e.info?'<div class="d">'+e.info+'</div>':''}
-var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-var FULL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DAYS=["Pon","Uto","Sre","\u010cet","Pet","Sub","Ned"];
+var MONTHS=["januar","februar","mart","april","maj","jun","jul","avgust","septembar","oktobar","novembar","decembar"];
+var FULL=["Nedelja","Ponedeljak","Utorak","Sreda","\u010cetvrtak","Petak","Subota"];
 function pad(n){return n<10?"0"+n:""+n}
 function key(dt){return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())}
 function startOfDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())}
@@ -83,8 +79,7 @@ function addDays(dt,n){var x=startOfDay(dt);x.setDate(x.getDate()+n);return x}
 function render(){
   var now=new Date(), today=startOfDay(now), tk=key(today);
   document.getElementById("clock").innerHTML=pad(now.getHours())+":"+pad(now.getMinutes());
-  document.getElementById("date").innerHTML="<b>"+FULL[now.getDay()]+"</b>"+now.getDate()+" "+MONTHS[now.getMonth()];
-  document.getElementById("mon").innerHTML=MONTHS[now.getMonth()]+"<span>"+now.getFullYear()+"</span>";
+  document.getElementById("date").innerHTML=FULL[now.getDay()]+", "+now.getDate()+". "+MONTHS[now.getMonth()];
   var nowKey=pad(now.getHours())+":"+pad(now.getMinutes());
   var byDay={};
   for(var i=0;i<EVENTS.length;i++){
@@ -98,7 +93,7 @@ function render(){
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
   var W=window.innerWidth||document.documentElement.clientWidth, H=window.innerHeight||document.documentElement.clientHeight;
   var u=W/100;
-  var tableH=H-3*u-5.4*u-8;
+  var tableH=H-3*u-3.4*u-2*u-8;
   var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks-1.0*u);
   var html='<table class="g" style="height:'+tableH+'px"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
@@ -134,7 +129,7 @@ function render(){
       last.parentNode.removeChild(last);
       hidden++;
       if(!more){more=document.createElement("div");more.className="more";cell.appendChild(more)}
-      more.innerHTML="+"+hidden+" more";
+      more.innerHTML="jo\u0161 "+hidden;
     }
   }
 }
