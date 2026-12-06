@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v14</title>
+<title>TV Kalendar v15</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -105,7 +105,7 @@ function render(){
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
   var W=window.innerWidth||document.documentElement.clientWidth, H=window.innerHeight||document.documentElement.clientHeight;
   var u=W/100;
-  var tableH=H-3*u-2.6*u-2*u-8;
+  var tableH=H-3*u-2.6*u-4;
   var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks);
   var html='<table class="g" style="height:'+tableH+'px"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
