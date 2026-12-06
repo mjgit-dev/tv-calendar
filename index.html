@@ -5,56 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Calendar</title>
 <style>
-/* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, line #2a3541, text #f2f5f7, muted #93a1ae, accent #ffb454 */
+/* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
 body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-.wrap{padding:2.2vw;height:100%;box-sizing:border-box}
-.cols{display:table;width:100%;table-layout:fixed;height:100%}
-.side{display:table-cell;width:34%;vertical-align:top;padding-right:2.2vw}
-.main{display:table-cell;width:66%;vertical-align:top}
-.clock{font-size:8vw;font-weight:300;line-height:1;margin:0}
-.date{font-size:2.3vw;color:#93a1ae;margin-top:1vw}
-.list{margin-top:2.4vw;height:62vh;overflow:hidden}
-.list h2{font-size:1.5vw;letter-spacing:.12em;text-transform:uppercase;color:#93a1ae;margin:0 0 1vw;font-weight:600}
-.ev{padding:.8vw 0;border-top:1px solid #2a3541;overflow:hidden}
-.ev .t{float:left;width:10.5vw;font-size:1.5vw;color:#ffb454;padding-top:.3vw}
-.ev .b{margin-left:11vw}
-.ev .n{font-size:1.9vw;line-height:1.2}
-.ev .d{font-size:1.4vw;color:#93a1ae;margin-top:.2vw}
-.empty{font-size:1.9vw;color:#93a1ae;padding:1vw 0}
-.note{font-size:1.2vw;color:#93a1ae;padding-top:1vw}
-.calbox{background:#182029;border-radius:1.4vw;padding:1.8vw 2vw;height:90vh;box-sizing:border-box}
-.head{overflow:hidden;margin-bottom:1vw}
-.head .m{float:left;font-size:3.2vw;font-weight:600}
-.head .y{float:right;font-size:2.2vw;color:#93a1ae;padding-top:.8vw}
-table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;height:74vh}
-table.g th{font-size:1.4vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
-table.g td{font-size:2vw;vertical-align:top;padding:.6vw .8vw;border-radius:.8vw;background:#1c2630}
+.wrap{padding:1.5vw 1.8vw;height:100%;box-sizing:border-box}
+.top{height:9vh;overflow:hidden}
+.clock{float:left;font-size:5vw;font-weight:300;line-height:1;margin-right:2vw}
+.date{float:left;font-size:2vw;color:#93a1ae;padding-top:.5vw}
+.date b{display:block;color:#f2f5f7;font-weight:600}
+.mon{float:right;text-align:right;font-size:3vw;font-weight:600;line-height:1}
+.mon span{display:block;font-size:1.6vw;color:#93a1ae;font-weight:400;margin-top:.3vw}
+table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
+table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:3vh}
+table.g td{vertical-align:top;padding:.5vw .6vw;border-radius:.7vw;background:#1c2630;overflow:hidden}
 table.g td.we{background:#202b36}
-table.g td.out{color:#52606d;background:#151d25}
-table.g td.today{background:#ffb454;color:#1a1204;font-weight:700}
-.dot{width:.8vw;height:.8vw;border-radius:50%;background:#ffb454;margin-top:.5vw}
-td.today .dot{background:#1a1204}
+table.g td.out{background:#151d25}
+table.g td.today{background:#ffb454;color:#1a1204}
+.cell{overflow:hidden}
+.num{font-size:1.7vw;font-weight:700;line-height:1;margin-bottom:.25vw}
+td.out .num{color:#52606d}
+.e{font-size:1.02vw;line-height:1.2;max-height:2.5em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.45vw;margin-top:.22vw}
+.e i{font-style:normal;color:#ffb454;margin-right:.35vw;white-space:nowrap}
+.e.ad{background:#ffb454;color:#1a1204;border-left-color:#ffb454;border-radius:.3vw}
+.e.past{opacity:.45}
+td.today .e.past{opacity:.65}
+.more{font-size:1vw;color:#93a1ae;margin-top:.3vw}
+td.today .e{border-left-color:#1a1204}
+td.today .e i{color:#1a1204;font-weight:700}
+td.today .e.ad{background:#1a1204;color:#ffb454;border-left-color:#1a1204}
+td.today .more{color:#1a1204}
 </style>
 </head>
 <body>
-<div class="wrap"><div class="cols">
-  <div class="side">
+<div class="wrap">
+  <div class="top">
     <div class="clock" id="clock">--:--</div>
     <div class="date" id="date"></div>
-    <div class="list">
-      <h2>Today</h2>
-      <div id="today"></div>
-      <h2 style="margin-top:2vw">Coming up</h2>
-      <div id="next"></div>
-    </div>
-    <div class="note">Calendar snapshot, 6 Dec 2026.</div>
+    <div class="mon" id="mon"></div>
   </div>
-  <div class="main"><div class="calbox">
-    <div class="head"><span class="m" id="mon"></span><span class="y" id="yr"></span></div>
-    <div id="grid"></div>
-  </div></div>
-</div></div>
+  <div id="grid"></div>
+</div>
 <script>
 var EVENTS = [
   {date:"2026-12-06", time:"12:30", end:"13:30", name:"U nedelju u Nikodima Milasa"},
@@ -90,49 +80,43 @@ function pad(n){return n<10?"0"+n:""+n}
 function key(dt){return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())}
 function startOfDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())}
 function addDays(dt,n){var x=startOfDay(dt);x.setDate(x.getDate()+n);return x}
-function eventsFor(){
-  var out=[];
-  for(var i=0;i<EVENTS.length;i++){
-    var e=EVENTS[i], p=e.date.split("-");
-    var day=new Date(+p[0],+p[1]-1,+p[2]);
-    out.push({date:day,key:e.date,time:e.time,end:e.end,info:e.info,name:e.name,sort:e.date+(e.time==="All day"?"00:00":e.time)});
-  }
-  out.sort(function(x,y){return x.sort<y.sort?-1:(x.sort>y.sort?1:0)});
-  return out;
-}
-function row(e,extra){
-  return '<div class="ev"><div class="t">'+tl(e)+'</div><div class="b"><div class="n">'+e.name+'</div>'+info(e)+(extra||'')+'</div></div>';
-}
 function render(){
-  var now=new Date(), today=startOfDay(now), evs=eventsFor();
+  var now=new Date(), today=startOfDay(now), tk=key(today);
   document.getElementById("clock").innerHTML=pad(now.getHours())+":"+pad(now.getMinutes());
-  document.getElementById("date").innerHTML=FULL[now.getDay()]+", "+now.getDate()+" "+MONTHS[now.getMonth()];
-  document.getElementById("mon").innerHTML=MONTHS[now.getMonth()];
-  document.getElementById("yr").innerHTML=now.getFullYear();
-  var tk=key(today), t="", n="", c=0;
-  for(var i=0;i<evs.length;i++){
-    var e=evs[i];
-    if(e.key===tk){t+=row(e)}
-    else if(e.date>today&&c<4){c++;n+=row(e,'<div class="d">'+FULL[e.date.getDay()]+" "+e.date.getDate()+" "+MONTHS[e.date.getMonth()].slice(0,3)+'</div>')}
+  document.getElementById("date").innerHTML="<b>"+FULL[now.getDay()]+"</b>"+now.getDate()+" "+MONTHS[now.getMonth()];
+  document.getElementById("mon").innerHTML=MONTHS[now.getMonth()]+"<span>"+now.getFullYear()+"</span>";
+  var nowKey=pad(now.getHours())+":"+pad(now.getMinutes());
+  var byDay={};
+  for(var i=0;i<EVENTS.length;i++){
+    var e=EVENTS[i];
+    (byDay[e.date]=byDay[e.date]||[]).push(e);
   }
-  document.getElementById("today").innerHTML=t||'<div class="empty">Nothing planned today.</div>';
-  document.getElementById("next").innerHTML=n||'<div class="empty">Nothing coming up.</div>';
+  for(var k in byDay){byDay[k].sort(function(x,y){var a=x.time==="All day"?"00:00":x.time,b=y.time==="All day"?"00:00":y.time;return a<b?-1:(a>b?1:0)})}
   var first=new Date(now.getFullYear(),now.getMonth(),1);
   var offset=(first.getDay()+6)%7;
   var start=addDays(first,-offset);
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
-  var marks={};for(var k=0;k<evs.length;k++){marks[evs[k].key]=1}
-  var html='<table class="g"><tr>';
+  var maxLines=weeks>5?2:3;
+  var ch=Math.floor(((84-3-(weeks+1)*0.9)/weeks-1.6)*10)/10;
+  var html='<table class="g" style="height:84vh"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
   html+='</tr>';
   for(var w=0;w<weeks;w++){
     html+='<tr>';
     for(var x=0;x<7;x++){
-      var d=addDays(start,w*7+x), cls="";
+      var d=addDays(start,w*7+x), dk=key(d), cls="";
       if(d.getMonth()!==now.getMonth())cls+=" out";
       if(d.getDay()===0||d.getDay()===6)cls+=" we";
-      if(key(d)===tk)cls+=" today";
-      html+='<td class="'+cls+'">'+d.getDate()+(marks[key(d)]?'<div class="dot"></div>':'')+'</td>';
+      if(dk===tk)cls+=" today";
+      var list=byDay[dk]||[], body="";
+      var shown=list.length>maxLines?maxLines-1:list.length;
+      for(var j=0;j<shown;j++){
+        var ev=list[j], ad=ev.time==="All day";
+        var past=(dk<tk)||(dk===tk&&!ad&&(ev.end||ev.time)<nowKey);
+        body+='<div class="e'+(ad?' ad':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
+      }
+      if(list.length>shown){body+='<div class="more">+'+(list.length-shown)+' more</div>'}
+      html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'vh"><div class="num">'+d.getDate()+'</div>'+body+'</div></td>';
     }
     html+='</tr>';
   }
