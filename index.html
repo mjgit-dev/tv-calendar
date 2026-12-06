@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v13</title>
+<title>TV Kalendar v14</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -146,8 +146,22 @@ function render(){
     }
   }
 }
+function load(){
+  var x=new XMLHttpRequest();
+  x.open("GET","events.json?t="+new Date().getTime(),true);
+  x.onreadystatechange=function(){
+    if(x.readyState!==4)return;
+    if(x.status===200){
+      try{var d=JSON.parse(x.responseText);if(d&&d.events&&d.events.length){EVENTS=d.events}}catch(err){}
+    }
+    render();
+  };
+  try{x.send()}catch(err){}
+}
 render();
+load();
 setInterval(render,15000);
+setInterval(load,60000);
 window.onresize=render;
 </script>
 </body>
