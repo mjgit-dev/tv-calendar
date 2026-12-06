@@ -20,7 +20,8 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 def main():
     url = os.environ.get("CALENDAR_ICS", "").strip()
     if not url:
-        sys.exit("CALENDAR_ICS is not set")
+        print("CALENDAR_ICS is not set yet, nothing to do")
+        return
     with urllib.request.urlopen(url, timeout=60) as resp:
         raw = resp.read()
     cal = icalendar.Calendar.from_ical(raw)
