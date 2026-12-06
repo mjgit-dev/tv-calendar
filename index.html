@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v20</title>
+<title>TV Kalendar v21</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -26,7 +26,8 @@ table.g td.today{background:#ffb454;color:#1a1204}
 td.out .num{color:#52606d}
 .e{font-size:1.02vw;line-height:1.2;max-height:3.8em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.4vw;margin-top:.2vw}
 .e i{font-style:normal;color:#ffb454;margin-right:.35vw;white-space:nowrap}
-.e.ad{background:#ffb454;color:#1a1204;border-left-color:#ffb454;border-radius:.3vw}
+.e.ad{background:#4a78a8;color:#eaf3fc;border-left-color:#4a78a8;border-radius:.3vw}
+.e.ad2{background:#2f4660;color:#9fb4c9;border-left-color:#2f4660}
 .e.past{opacity:.45}
 td.today .e.past{opacity:.65}
 .more{position:absolute;left:.7vw;bottom:.45vw;font-size:1vw;line-height:1;color:#93a1ae;margin:0}
@@ -106,6 +107,8 @@ function render(){
     var e=EVENTS[i];
     (byDay[e.date]=byDay[e.date]||[]).push(e);
   }
+  var adSet={};
+  for(var q=0;q<EVENTS.length;q++){if(EVENTS[q].time==="All day")adSet[EVENTS[q].date+"|"+EVENTS[q].name]=1}
   for(var k in byDay){byDay[k].sort(function(x,y){var a=x.time==="All day"?"00:00":x.time,b=y.time==="All day"?"00:00":y.time;return a<b?-1:(a>b?1:0)})}
   var first=new Date(now.getFullYear(),now.getMonth(),1);
   var offset=(first.getDay()+6)%7;
@@ -130,8 +133,9 @@ function render(){
       var shown=list.length;
       for(var j=0;j<shown;j++){
         var ev=list[j], ad=ev.time==="All day";
+        var multi=ad&&(adSet[key(addDays(d,-1))+"|"+ev.name]||adSet[key(addDays(d,1))+"|"+ev.name]);
         var past=(dk===tk&&!ad&&(ev.end||ev.time)<nowKey);
-        body+='<div class="e'+(ad?' ad':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
+        body+='<div class="e'+(ad?' ad':'')+(multi?' ad2':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
       }
       if(list.length>shown){body+='<div class="more">+'+(list.length-shown)+' more</div>'}
       html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'px"><div class="num">'+d.getDate()+'</div><div class="evs">'+body+'</div></div></td>';
