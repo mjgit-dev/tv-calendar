@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v6</title>
+<title>TV Kalendar v7</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -20,9 +20,10 @@ table.g td.out{background:#151d25}
 table.g td.out.we{background:#1a1f31}
 table.g td.today{background:#ffb454;color:#1a1204}
 .cell{overflow:hidden}
-.num{font-size:1.3vw;font-weight:700;line-height:1;margin-bottom:.25vw}
+.num{float:left;font-size:1.3vw;font-weight:700;line-height:1.2;margin:0 .6vw 0 0;min-width:1.6vw}
+.num+.e{margin-top:.05vw}
 td.out .num{color:#52606d}
-.e{font-size:1.02vw;line-height:1.2;max-height:2.5em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.45vw;margin-top:.22vw}
+.e{font-size:1.02vw;line-height:1.2;max-height:3.8em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.4vw;margin-top:.2vw}
 .e i{font-style:normal;color:#ffb454;margin-right:.35vw;white-space:nowrap}
 .e.ad{background:#ffb454;color:#1a1204;border-left-color:#ffb454;border-radius:.3vw}
 .e.past{opacity:.45}
