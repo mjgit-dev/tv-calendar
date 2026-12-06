@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v19</title>
+<title>TV Kalendar v20</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -35,9 +35,8 @@ td.today .e i{color:#1a1204;font-weight:700}
 td.today .e.ad{background:#1a1204;color:#ffb454;border-left-color:#1a1204}
 td.today .more{color:#1a1204}
 td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:.7vw;background-color:rgba(150,158,168,.30);background-image:-webkit-repeating-linear-gradient(-45deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw)}
-#notice{display:none;position:fixed;left:50%;top:50%;z-index:10;text-align:center;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
-#notice img{display:block;max-width:40vw;max-height:48vh;margin:0 auto}
-#notice .t{font-size:3vw;font-weight:600;color:#ffb454;margin-top:1vw;text-shadow:0 0 .6vw #000,0 0 1.2vw #000}
+#notice{display:none;position:fixed;left:50%;top:50%;z-index:10;width:40vw;height:37vw;margin-left:-20vw;margin-top:-18.5vw;background:url(swirl.png) center center no-repeat;-webkit-background-size:contain;background-size:contain}
+#notice img{position:absolute;left:50%;bottom:3vw;width:24vw;margin-left:-12vw}
 </style>
 </head>
 <body>
@@ -48,7 +47,7 @@ td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:
   </div>
   <div id="grid"></div>
 </div>
-<div id="notice"><img id="noticeImg" alt="" style="display:none"><div class="t">Kalendar a&#382;uriran</div></div>
+<div id="notice"><img id="noticeImg" alt="" style="display:none"></div>
 <script>
 var EVENTS = [
   {date:"2026-11-30", time:"07:00", end:"08:00", name:"Fotografisanje u vrticu"},
