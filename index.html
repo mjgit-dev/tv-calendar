@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v17</title>
+<title>TV Kalendar v18</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -35,6 +35,9 @@ td.today .e i{color:#1a1204;font-weight:700}
 td.today .e.ad{background:#1a1204;color:#ffb454;border-left-color:#1a1204}
 td.today .more{color:#1a1204}
 td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:.7vw;background-color:rgba(150,158,168,.30);background-image:-webkit-repeating-linear-gradient(-45deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw)}
+#notice{display:none;position:fixed;left:50%;top:50%;z-index:10;text-align:center;background:rgba(15,20,25,.88);border:.15vw solid #ffb454;border-radius:1.4vw;padding:2vw 3vw;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+#notice img{display:block;max-width:40vw;max-height:48vh;margin:0 auto}
+#notice .t{font-size:3vw;font-weight:600;color:#ffb454;margin-top:1vw}
 </style>
 </head>
 <body>
@@ -45,6 +48,7 @@ td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:
   </div>
   <div id="grid"></div>
 </div>
+<div id="notice"><img id="noticeImg" alt="" style="display:none"><div class="t">Kalendar a&#382;uriran</div></div>
 <script>
 var EVENTS = [
   {date:"2026-11-30", time:"07:00", end:"08:00", name:"Fotografisanje u vrticu"},
@@ -151,13 +155,30 @@ function render(){
     }
   }
 }
+var lastRaw=null, noticeTimer=null;
+function showNotice(){
+  var n=document.getElementById("notice"), im=document.getElementById("noticeImg");
+  im.onload=function(){im.style.display="block"};
+  im.onerror=function(){im.style.display="none"};
+  im.src="update.gif?t="+new Date().getTime();
+  n.style.display="block";
+  if(noticeTimer)clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(function(){n.style.display="none"},5000);
+}
 function load(){
   var x=new XMLHttpRequest();
   x.open("GET","events.json?t="+new Date().getTime(),true);
   x.onreadystatechange=function(){
     if(x.readyState!==4)return;
     if(x.status===200){
-      try{var d=JSON.parse(x.responseText);if(d&&d.events&&d.events.length){EVENTS=d.events}}catch(err){}
+      try{
+        var d=JSON.parse(x.responseText);
+        if(d&&d.events&&d.events.length){
+          EVENTS=d.events;
+          if(lastRaw!==null&&x.responseText!==lastRaw){showNotice()}
+          lastRaw=x.responseText;
+        }
+      }catch(err){}
     }
     render();
   };
@@ -165,6 +186,7 @@ function load(){
 }
 render();
 load();
+if(window.location.hash==="#test"){showNotice()}
 setInterval(render,15000);
 setInterval(load,60000);
 window.onresize=render;
