@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v10</title>
+<title>TV Kalendar v11</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -20,8 +20,9 @@ table.g td.out{background:#151d25}
 table.g td.out.we{background:#1a1f31}
 table.g td.today{background:#ffb454;color:#1a1204}
 .cell{overflow:hidden;position:relative;box-sizing:border-box;padding:.5vw .6vw;border-radius:.7vw}
-.num{float:left;font-size:1.3vw;font-weight:700;line-height:1.2;margin:0 .6vw 0 0;min-width:1.6vw}
-.num+.e{margin-top:.05vw}
+.num{float:left;font-size:1.3vw;font-weight:700;line-height:1.2;margin:0;width:2vw}
+.evs{margin-left:2.1vw}
+.evs .e:first-child{margin-top:.05vw}
 td.out .num{color:#52606d}
 .e{font-size:1.02vw;line-height:1.2;max-height:3.8em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.4vw;margin-top:.2vw}
 .e i{font-style:normal;color:#ffb454;margin-right:.35vw;white-space:nowrap}
@@ -117,7 +118,7 @@ function render(){
         body+='<div class="e'+(ad?' ad':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
       }
       if(list.length>shown){body+='<div class="more">+'+(list.length-shown)+' more</div>'}
-      html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'px"><div class="num">'+d.getDate()+'</div>'+body+'</div></td>';
+      html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'px"><div class="num">'+d.getDate()+'</div><div class="evs">'+body+'</div></div></td>';
     }
     html+='</tr>';
   }
@@ -132,7 +133,7 @@ function render(){
       var last=es[es.length-1];
       last.parentNode.removeChild(last);
       hidden++;
-      if(!more){more=document.createElement("div");more.className="more";cell.appendChild(more)}
+      if(!more){more=document.createElement("div");more.className="more";cell.getElementsByClassName("evs")[0].appendChild(more)}
       more.innerHTML="jo\u0161 "+hidden;
     }
   }
