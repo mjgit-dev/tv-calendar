@@ -5,63 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Calendar</title>
 <style>
-/* Plan: single dark theme for a living-room screen. Left column = clock + today + next events, right = month grid. Sizes in vw so it fills 1080p and 4K alike. */
-:root{
-  --bg:#0f1419; --panel:#182029; --line:#2a3541; --text:#f2f5f7; --muted:#93a1ae; --accent:#ffb454; --accent-ink:#1a1204;
-  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  color-scheme:dark;
-}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, line #2a3541, text #f2f5f7, muted #93a1ae, accent #ffb454 */
+html,body{height:100%;margin:0;padding:0}
+body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.wrap{padding:2.2vw;height:100%;box-sizing:border-box}
+.cols{display:table;width:100%;table-layout:fixed;height:100%}
+.side{display:table-cell;width:34%;vertical-align:top;padding-right:2.2vw}
+.main{display:table-cell;width:66%;vertical-align:top}
+.clock{font-size:8vw;font-weight:300;line-height:1;margin:0}
+.date{font-size:2.3vw;color:#93a1ae;margin-top:1vw}
+.list{margin-top:2.4vw;height:62vh;overflow:hidden}
+.list h2{font-size:1.5vw;letter-spacing:.12em;text-transform:uppercase;color:#93a1ae;margin:0 0 1vw;font-weight:600}
+.ev{padding:.8vw 0;border-top:1px solid #2a3541;overflow:hidden}
+.ev .t{float:left;width:10.5vw;font-size:1.5vw;color:#ffb454;padding-top:.3vw}
+.ev .b{margin-left:11vw}
+.ev .n{font-size:1.9vw;line-height:1.2}
+.ev .d{font-size:1.4vw;color:#93a1ae;margin-top:.2vw}
+.empty{font-size:1.9vw;color:#93a1ae;padding:1vw 0}
+.note{font-size:1.2vw;color:#93a1ae;padding-top:1vw}
+.calbox{background:#182029;border-radius:1.4vw;padding:1.8vw 2vw;height:90vh;box-sizing:border-box}
+.head{overflow:hidden;margin-bottom:1vw}
+.head .m{float:left;font-size:3.2vw;font-weight:600}
+.head .y{float:right;font-size:2.2vw;color:#93a1ae;padding-top:.8vw}
+table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;height:74vh}
+table.g th{font-size:1.4vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
+table.g td{font-size:2vw;vertical-align:top;padding:.6vw .8vw;border-radius:.8vw;background:#1c2630}
+table.g td.we{background:#202b36}
+table.g td.out{color:#52606d;background:#151d25}
+table.g td.today{background:#ffb454;color:#1a1204;font-weight:700}
+.dot{width:.8vw;height:.8vw;border-radius:50%;background:#ffb454;margin-top:.5vw}
+td.today .dot{background:#1a1204}
 </style>
 </head>
 <body>
-<style>
-.wrap{display:grid;grid-template-columns:34% 66%;height:100%;box-sizing:border-box;padding:2.2vw;grid-column-gap:2.2vw}
-.side{display:flex;flex-direction:column;min-width:0}
-.clock{font-size:8.2vw;font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.date{font-size:2.3vw;color:var(--muted);margin-top:1vw}
-.list{margin-top:2.4vw;flex:1;min-height:0;overflow:hidden}
-.list h2{font-size:1.5vw;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 1vw;font-weight:600}
-.ev{display:flex;align-items:baseline;padding:.8vw 0;border-top:1px solid var(--line)}
-.ev .t{width:10.5vw;flex:none;font-size:1.5vw;color:var(--accent);font-variant-numeric:tabular-nums}
-.ev .n{font-size:1.9vw;line-height:1.2}
-.ev .d{font-size:1.4vw;color:var(--muted);margin-top:.2vw}
-.empty{font-size:1.9vw;color:var(--muted);padding:1vw 0}
-.note{font-size:1.2vw;color:var(--muted);margin-top:auto;padding-top:1vw}
-.cal{background:var(--panel);border-radius:1.4vw;padding:1.8vw 2vw;display:flex;flex-direction:column;min-width:0}
-.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.2vw}
-.head .m{font-size:3.2vw;font-weight:600}
-.head .y{font-size:2.2vw;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-column-gap:.5vw;grid-row-gap:.5vw;flex:1;min-height:0}
-.dow{font-size:1.4vw;color:var(--muted);text-align:center;padding-bottom:.4vw;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.cell{border-radius:.8vw;padding:.6vw .8vw;font-size:2vw;position:relative;min-height:0;box-sizing:border-box}
-.cell.out{color:#52606d}
-.cell.we{background:rgba(255,255,255,.03)}
-.cell.today{background:var(--accent);color:var(--accent-ink);font-weight:700}
-.dot{position:absolute;left:.8vw;bottom:.7vw;width:.7vw;height:.7vw;border-radius:50%;background:var(--accent)}
-.cell.today .dot{background:var(--accent-ink)}
-</style>
-<div class="wrap">
+<div class="wrap"><div class="cols">
   <div class="side">
     <div class="clock" id="clock">--:--</div>
     <div class="date" id="date"></div>
     <div class="list">
-      <h2 id="lh">Today</h2>
+      <h2>Today</h2>
       <div id="today"></div>
-      <h2 id="nh" style="margin-top:2vw">Coming up</h2>
+      <h2 style="margin-top:2vw">Coming up</h2>
       <div id="next"></div>
     </div>
     <div class="note">Calendar snapshot, 6 Dec 2026.</div>
   </div>
-  <div class="cal">
+  <div class="main"><div class="calbox">
     <div class="head"><span class="m" id="mon"></span><span class="y" id="yr"></span></div>
-    <div class="grid" id="grid"></div>
-  </div>
-</div>
+    <div id="grid"></div>
+  </div></div>
+</div></div>
 <script>
-// Snapshot of the calendar, last updated 6 Dec 2026. Format: {date:"YYYY-MM-DD", time:"HH:MM" or "All day", name:"..."}
 var EVENTS = [
   {date:"2026-12-06", time:"12:30", end:"13:30", name:"U nedelju u Nikodima Milasa"},
   {date:"2026-12-07", time:"14:30", end:"15:00", name:"Sportic"},
@@ -96,7 +90,7 @@ function pad(n){return n<10?"0"+n:""+n}
 function key(dt){return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())}
 function startOfDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())}
 function addDays(dt,n){var x=startOfDay(dt);x.setDate(x.getDate()+n);return x}
-function eventsFor(base){
+function eventsFor(){
   var out=[];
   for(var i=0;i<EVENTS.length;i++){
     var e=EVENTS[i], p=e.date.split("-");
@@ -106,39 +100,44 @@ function eventsFor(base){
   out.sort(function(x,y){return x.sort<y.sort?-1:(x.sort>y.sort?1:0)});
   return out;
 }
+function row(e,extra){
+  return '<div class="ev"><div class="t">'+tl(e)+'</div><div class="b"><div class="n">'+e.name+'</div>'+info(e)+(extra||'')+'</div></div>';
+}
 function render(){
-  var now=new Date(), today=startOfDay(now), evs=eventsFor(today);
-  document.getElementById("clock").textContent=pad(now.getHours())+":"+pad(now.getMinutes());
-  document.getElementById("date").textContent=FULL[now.getDay()]+", "+now.getDate()+" "+MONTHS[now.getMonth()];
-  document.getElementById("mon").textContent=MONTHS[now.getMonth()];
-  document.getElementById("yr").textContent=now.getFullYear();
-
+  var now=new Date(), today=startOfDay(now), evs=eventsFor();
+  document.getElementById("clock").innerHTML=pad(now.getHours())+":"+pad(now.getMinutes());
+  document.getElementById("date").innerHTML=FULL[now.getDay()]+", "+now.getDate()+" "+MONTHS[now.getMonth()];
+  document.getElementById("mon").innerHTML=MONTHS[now.getMonth()];
+  document.getElementById("yr").innerHTML=now.getFullYear();
   var tk=key(today), t="", n="", c=0;
   for(var i=0;i<evs.length;i++){
     var e=evs[i];
-    if(e.key===tk){t+='<div class="ev"><div class="t">'+tl(e)+'</div><div><div class="n">'+e.name+'</div>'+info(e)+'</div></div>'}
-    else if(e.date>today&&c<4){c++;n+='<div class="ev"><div class="t">'+tl(e)+'</div><div><div class="n">'+e.name+'</div>'+info(e)+'<div class="d">'+FULL[e.date.getDay()]+" "+e.date.getDate()+" "+MONTHS[e.date.getMonth()].slice(0,3)+'</div></div></div>'}
+    if(e.key===tk){t+=row(e)}
+    else if(e.date>today&&c<4){c++;n+=row(e,'<div class="d">'+FULL[e.date.getDay()]+" "+e.date.getDate()+" "+MONTHS[e.date.getMonth()].slice(0,3)+'</div>')}
   }
   document.getElementById("today").innerHTML=t||'<div class="empty">Nothing planned today.</div>';
   document.getElementById("next").innerHTML=n||'<div class="empty">Nothing coming up.</div>';
-
   var first=new Date(now.getFullYear(),now.getMonth(),1);
-  var offset=(first.getDay()+6)%7; // Monday first
+  var offset=(first.getDay()+6)%7;
   var start=addDays(first,-offset);
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
-  var html="";
-  for(var h=0;h<7;h++){html+='<div class="dow">'+DAYS[h]+'</div>'}
   var marks={};for(var k=0;k<evs.length;k++){marks[evs[k].key]=1}
-  for(var w=0;w<weeks*7;w++){
-    var d=addDays(start,w), cls="cell";
-    if(d.getMonth()!==now.getMonth())cls+=" out";
-    if(d.getDay()===0||d.getDay()===6)cls+=" we";
-    if(key(d)===tk)cls+=" today";
-    html+='<div class="'+cls+'">'+d.getDate()+(marks[key(d)]?'<span class="dot"></span>':'')+'</div>';
+  var html='<table class="g"><tr>';
+  for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
+  html+='</tr>';
+  for(var w=0;w<weeks;w++){
+    html+='<tr>';
+    for(var x=0;x<7;x++){
+      var d=addDays(start,w*7+x), cls="";
+      if(d.getMonth()!==now.getMonth())cls+=" out";
+      if(d.getDay()===0||d.getDay()===6)cls+=" we";
+      if(key(d)===tk)cls+=" today";
+      html+='<td class="'+cls+'">'+d.getDate()+(marks[key(d)]?'<div class="dot"></div>':'')+'</td>';
+    }
+    html+='</tr>';
   }
-  var g=document.getElementById("grid");
-  g.style.gridTemplateRows="auto repeat("+weeks+",1fr)";
-  g.innerHTML=html;
+  html+='</table>';
+  document.getElementById("grid").innerHTML=html;
 }
 render();
 setInterval(render,15000);
