@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v11</title>
+<title>TV Kalendar v12</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -19,9 +19,9 @@ table.g td.we{background:#27304a}
 table.g td.out{background:#151d25}
 table.g td.out.we{background:#1a1f31}
 table.g td.today{background:#ffb454;color:#1a1204}
-.cell{overflow:hidden;position:relative;box-sizing:border-box;padding:.5vw .6vw;border-radius:.7vw}
-.num{float:left;font-size:1.3vw;font-weight:700;line-height:1.2;margin:0;width:2vw}
-.evs{margin-left:2.1vw}
+.cell{overflow:hidden;position:relative;box-sizing:border-box;padding:.5vw .6vw 1.6vw;border-radius:.7vw}
+.num{position:absolute;right:.7vw;bottom:.45vw;font-size:1.3vw;font-weight:700;line-height:1;margin:0}
+.evs{margin-left:0}
 .evs .e:first-child{margin-top:.05vw}
 td.out .num{color:#52606d}
 .e{font-size:1.02vw;line-height:1.2;max-height:3.8em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.4vw;margin-top:.2vw}
@@ -29,7 +29,7 @@ td.out .num{color:#52606d}
 .e.ad{background:#ffb454;color:#1a1204;border-left-color:#ffb454;border-radius:.3vw}
 .e.past{opacity:.45}
 td.today .e.past{opacity:.65}
-.more{font-size:1vw;color:#93a1ae;margin-top:.3vw}
+.more{position:absolute;left:.7vw;bottom:.45vw;font-size:1vw;line-height:1;color:#93a1ae;margin:0}
 td.today .e{border-left-color:#1a1204}
 td.today .e i{color:#1a1204;font-weight:700}
 td.today .e.ad{background:#1a1204;color:#ffb454;border-left-color:#1a1204}
