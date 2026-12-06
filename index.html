@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v9</title>
+<title>TV Kalendar v10</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
@@ -14,12 +14,12 @@ body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica N
 .date{float:right;text-align:right;font-size:1.875vw;line-height:1;color:#93a1ae}
 table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
 table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
-table.g td{vertical-align:top;padding:.5vw .6vw;border-radius:.7vw;background:#1c2630;overflow:hidden}
+table.g td{vertical-align:top;padding:0;border-radius:.7vw;background:#1c2630;overflow:hidden}
 table.g td.we{background:#27304a}
 table.g td.out{background:#151d25}
 table.g td.out.we{background:#1a1f31}
 table.g td.today{background:#ffb454;color:#1a1204}
-.cell{overflow:hidden}
+.cell{overflow:hidden;position:relative;box-sizing:border-box;padding:.5vw .6vw;border-radius:.7vw}
 .num{float:left;font-size:1.3vw;font-weight:700;line-height:1.2;margin:0 .6vw 0 0;min-width:1.6vw}
 .num+.e{margin-top:.05vw}
 td.out .num{color:#52606d}
@@ -33,8 +33,7 @@ td.today .e{border-left-color:#1a1204}
 td.today .e i{color:#1a1204;font-weight:700}
 td.today .e.ad{background:#1a1204;color:#ffb454;border-left-color:#1a1204}
 td.today .more{color:#1a1204}
-table.g td.pastday,table.g td.pastday.we,table.g td.pastday.out,table.g td.pastday.out.we{background-color:#313a44;background-image:-webkit-repeating-linear-gradient(-45deg,rgba(255,255,255,.09) 0,rgba(255,255,255,.09) .35vw,rgba(255,255,255,0) .35vw,rgba(255,255,255,0) .75vw);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0,rgba(255,255,255,.09) .35vw,rgba(255,255,255,0) .35vw,rgba(255,255,255,0) .75vw)}
-td.pastday .cell{opacity:.6}
+td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:.7vw;background-color:rgba(150,158,168,.30);background-image:-webkit-repeating-linear-gradient(-45deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw)}
 </style>
 </head>
 <body>
@@ -98,7 +97,7 @@ function render(){
   var W=window.innerWidth||document.documentElement.clientWidth, H=window.innerHeight||document.documentElement.clientHeight;
   var u=W/100;
   var tableH=H-3*u-2.6*u-2*u-8;
-  var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks-1.0*u);
+  var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks);
   var html='<table class="g" style="height:'+tableH+'px"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
   html+='</tr>';
