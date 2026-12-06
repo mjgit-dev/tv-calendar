@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v4</title>
+<title>TV Kalendar v5</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #93a1ae, accent #ffb454 */
 html,body{height:100%;margin:0;padding:0}
 body{background:#0f1419;color:#f2f5f7;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
 .wrap{padding:1.5vw 1.8vw;height:100%;box-sizing:border-box}
-.top{height:3.4vw;overflow:hidden;white-space:nowrap}
-.clock{float:left;font-size:2.5vw;font-weight:600;line-height:1;margin-right:1.4vw}
-.date{float:right;text-align:right;font-size:2.5vw;line-height:1;color:#93a1ae}
+.top{height:2.6vw;overflow:hidden;white-space:nowrap}
+.clock{float:left;font-size:1.875vw;font-weight:600;line-height:1;margin-right:1.4vw}
+.date{float:right;text-align:right;font-size:1.875vw;line-height:1;color:#93a1ae}
 table.g{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
 table.g th{font-size:1.3vw;color:#93a1ae;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
 table.g td{vertical-align:top;padding:.5vw .6vw;border-radius:.7vw;background:#1c2630;overflow:hidden}
@@ -19,7 +19,7 @@ table.g td.we{background:#202b36}
 table.g td.out{background:#151d25}
 table.g td.today{background:#ffb454;color:#1a1204}
 .cell{overflow:hidden}
-.num{font-size:1.7vw;font-weight:700;line-height:1;margin-bottom:.25vw}
+.num{font-size:1.3vw;font-weight:700;line-height:1;margin-bottom:.25vw}
 td.out .num{color:#52606d}
 .e{font-size:1.02vw;line-height:1.2;max-height:2.5em;overflow:hidden;border-left:.25vw solid #ffb454;padding-left:.45vw;margin-top:.22vw}
 .e i{font-style:normal;color:#ffb454;margin-right:.35vw;white-space:nowrap}
@@ -93,7 +93,7 @@ function render(){
   var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
   var W=window.innerWidth||document.documentElement.clientWidth, H=window.innerHeight||document.documentElement.clientHeight;
   var u=W/100;
-  var tableH=H-3*u-3.4*u-2*u-8;
+  var tableH=H-3*u-2.6*u-2*u-8;
   var ch=Math.floor((tableH-2.4*u-(weeks+1)*0.5*u)/weeks-1.0*u);
   var html='<table class="g" style="height:'+tableH+'px"><tr>';
   for(var h=0;h<7;h++){html+='<th>'+DAYS[h]+'</th>'}
