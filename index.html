@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Calendar</title>
+<style>
+/* Plan: single dark theme for a living-room screen. Left column = clock + today + next events, right = month grid. Sizes in vw so it fills 1080p and 4K alike. */
+:root{
+  --bg:#0f1419; --panel:#182029; --line:#2a3541; --text:#f2f5f7; --muted:#93a1ae; --accent:#ffb454; --accent-ink:#1a1204;
+  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:34% 66%;height:100%;box-sizing:border-box;padding:2.2vw;grid-column-gap:2.2vw}
+.side{display:flex;flex-direction:column;min-width:0}
+.clock{font-size:8.2vw;font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.date{font-size:2.3vw;color:var(--muted);margin-top:1vw}
+.list{margin-top:2.4vw;flex:1;min-height:0;overflow:hidden}
+.list h2{font-size:1.5vw;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 1vw;font-weight:600}
+.ev{display:flex;align-items:baseline;padding:.8vw 0;border-top:1px solid var(--line)}
+.ev .t{width:10.5vw;flex:none;font-size:1.5vw;color:var(--accent);font-variant-numeric:tabular-nums}
+.ev .n{font-size:1.9vw;line-height:1.2}
+.ev .d{font-size:1.4vw;color:var(--muted);margin-top:.2vw}
+.empty{font-size:1.9vw;color:var(--muted);padding:1vw 0}
+.note{font-size:1.2vw;color:var(--muted);margin-top:auto;padding-top:1vw}
+.cal{background:var(--panel);border-radius:1.4vw;padding:1.8vw 2vw;display:flex;flex-direction:column;min-width:0}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.2vw}
+.head .m{font-size:3.2vw;font-weight:600}
+.head .y{font-size:2.2vw;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-column-gap:.5vw;grid-row-gap:.5vw;flex:1;min-height:0}
+.dow{font-size:1.4vw;color:var(--muted);text-align:center;padding-bottom:.4vw;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.cell{border-radius:.8vw;padding:.6vw .8vw;font-size:2vw;position:relative;min-height:0;box-sizing:border-box}
+.cell.out{color:#52606d}
+.cell.we{background:rgba(255,255,255,.03)}
+.cell.today{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.dot{position:absolute;left:.8vw;bottom:.7vw;width:.7vw;height:.7vw;border-radius:50%;background:var(--accent)}
+.cell.today .dot{background:var(--accent-ink)}
+</style>
+<div class="wrap">
+  <div class="side">
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="list">
+      <h2 id="lh">Today</h2>
+      <div id="today"></div>
+      <h2 id="nh" style="margin-top:2vw">Coming up</h2>
+      <div id="next"></div>
+    </div>
+    <div class="note">Calendar snapshot, 6 Dec 2026.</div>
+  </div>
+  <div class="cal">
+    <div class="head"><span class="m" id="mon"></span><span class="y" id="yr"></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<script>
+// Snapshot of the calendar, last updated 6 Dec 2026. Format: {date:"YYYY-MM-DD", time:"HH:MM" or "All day", name:"..."}
+var EVENTS = [
+  {date:"2026-12-06", time:"12:30", end:"13:30", name:"U nedelju u Nikodima Milasa"},
+  {date:"2026-12-07", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-07", time:"17:30", end:"18:30", name:"NTC"},
+  {date:"2026-12-07", time:"18:00", end:"21:00", name:"Teodora vrtic rodjendan", info:"Устаничка 94, Belgrade, Serbia"},
+  {date:"2026-12-08", time:"08:10", end:"09:10", name:"Veliki konzilijum Pluca"},
+  {date:"2026-12-09", time:"09:30", end:"10:30", name:"Pozoriste 400din nije placeno"},
+  {date:"2026-12-10", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-14", time:"All day", name:"Porez za pausal"},
+  {date:"2026-12-14", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-14", time:"17:30", end:"18:30", name:"NTC"},
+  {date:"2026-12-15", time:"All day", name:"Nexgard Spectra", info:"Od 3,5kg do 7kg"},
+  {date:"2026-12-17", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-18", time:"20:00", name:"Bata - kompanijska proslava NG"},
+  {date:"2026-12-19", time:"23:00", end:"06:00", name:"KULT pres. Silicone Soul", info:"Kult, Čumićevo sokače 3, 11000 Belgrade, Serbia"},
+  {date:"2026-12-20", time:"11:00", end:"13:30", name:"Matija rodj - bazen - vrtic", info:"Pavla Savića 7, Belgrade, Serbia"},
+  {date:"2026-12-21", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-24", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-25", time:"10:00", end:"11:00", name:"Veliki konzilijum Prostata"},
+  {date:"2026-12-25", time:"10:00", end:"12:00", name:"Manikir i pedikir"},
+  {date:"2026-12-28", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2026-12-31", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2027-01-04", time:"14:30", end:"15:00", name:"Sportic"},
+  {date:"2027-01-07", time:"14:30", end:"15:00", name:"Sportic"}
+];
+function tl(e){return e.end?e.time+"\u2013"+e.end:e.time}
+function info(e){return e.info?'<div class="d">'+e.info+'</div>':''}
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var FULL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function pad(n){return n<10?"0"+n:""+n}
+function key(dt){return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())}
+function startOfDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())}
+function addDays(dt,n){var x=startOfDay(dt);x.setDate(x.getDate()+n);return x}
+function eventsFor(base){
+  var out=[];
+  for(var i=0;i<EVENTS.length;i++){
+    var e=EVENTS[i], p=e.date.split("-");
+    var day=new Date(+p[0],+p[1]-1,+p[2]);
+    out.push({date:day,key:e.date,time:e.time,end:e.end,info:e.info,name:e.name,sort:e.date+(e.time==="All day"?"00:00":e.time)});
+  }
+  out.sort(function(x,y){return x.sort<y.sort?-1:(x.sort>y.sort?1:0)});
+  return out;
+}
+function render(){
+  var now=new Date(), today=startOfDay(now), evs=eventsFor(today);
+  document.getElementById("clock").textContent=pad(now.getHours())+":"+pad(now.getMinutes());
+  document.getElementById("date").textContent=FULL[now.getDay()]+", "+now.getDate()+" "+MONTHS[now.getMonth()];
+  document.getElementById("mon").textContent=MONTHS[now.getMonth()];
+  document.getElementById("yr").textContent=now.getFullYear();
+
+  var tk=key(today), t="", n="", c=0;
+  for(var i=0;i<evs.length;i++){
+    var e=evs[i];
+    if(e.key===tk){t+='<div class="ev"><div class="t">'+tl(e)+'</div><div><div class="n">'+e.name+'</div>'+info(e)+'</div></div>'}
+    else if(e.date>today&&c<4){c++;n+='<div class="ev"><div class="t">'+tl(e)+'</div><div><div class="n">'+e.name+'</div>'+info(e)+'<div class="d">'+FULL[e.date.getDay()]+" "+e.date.getDate()+" "+MONTHS[e.date.getMonth()].slice(0,3)+'</div></div></div>'}
+  }
+  document.getElementById("today").innerHTML=t||'<div class="empty">Nothing planned today.</div>';
+  document.getElementById("next").innerHTML=n||'<div class="empty">Nothing coming up.</div>';
+
+  var first=new Date(now.getFullYear(),now.getMonth(),1);
+  var offset=(first.getDay()+6)%7; // Monday first
+  var start=addDays(first,-offset);
+  var weeks=Math.ceil((offset+new Date(now.getFullYear(),now.getMonth()+1,0).getDate())/7);
+  var html="";
+  for(var h=0;h<7;h++){html+='<div class="dow">'+DAYS[h]+'</div>'}
+  var marks={};for(var k=0;k<evs.length;k++){marks[evs[k].key]=1}
+  for(var w=0;w<weeks*7;w++){
+    var d=addDays(start,w), cls="cell";
+    if(d.getMonth()!==now.getMonth())cls+=" out";
+    if(d.getDay()===0||d.getDay()===6)cls+=" we";
+    if(key(d)===tk)cls+=" today";
+    html+='<div class="'+cls+'">'+d.getDate()+(marks[key(d)]?'<span class="dot"></span>':'')+'</div>';
+  }
+  var g=document.getElementById("grid");
+  g.style.gridTemplateRows="auto repeat("+weeks+",1fr)";
+  g.innerHTML=html;
+}
+render();
+setInterval(render,15000);
+</script>
+</body>
+</html>
