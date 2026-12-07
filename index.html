@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v24</title>
+<title>TV Kalendar v25</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #9fb2c6, accent #ff8a65 */
 html,body{height:100%;margin:0;padding:0}
@@ -161,7 +161,7 @@ function render(){
         var rn=cov[L];
         if(!rn){body+='<div class="e ad2 sp">&nbsp;</div>';continue}
         var cl=x>0&&rn.s<dk, cr=x<6&&dk<rn.e;
-        body+='<div class="e ad ad2 l'+(L%3)+(cl?' cl':'')+(cr?' cr':'')+'">'+(cl?'&nbsp;':rn.name)+'</div>';
+        body+='<div class="e ad ad2 l'+(L%3)+(cl?' cl':'')+(cr?' cr':'')+'">'+(rn.s===dk?rn.name:'&nbsp;')+'</div>';
       }
       var shown=list.length;
       for(var j=0;j<shown;j++){
