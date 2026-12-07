@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v23</title>
+<title>TV Kalendar v24</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #9fb2c6, accent #ff8a65 */
 html,body{height:100%;margin:0;padding:0}
@@ -14,12 +14,12 @@ body{background:#1b2836;color:#f2f7fb;font-family:"Segoe UI",Roboto,"Helvetica N
 .date{float:right;text-align:right;font-size:1.875vw;line-height:1;color:#0b4f66}
 table.g{width:-webkit-calc(100% + 1vw);width:calc(100% + 1vw);table-layout:fixed;border-collapse:separate;border-spacing:.5vw;margin:-.5vw}
 table.g th{font-size:1.3vw;color:#9fb2c6;font-weight:600;text-transform:uppercase;letter-spacing:.08em;height:2.4vw}
-table.g td{vertical-align:top;padding:0;border-radius:.7vw;background:#2D3F54;overflow:hidden}
+table.g td{vertical-align:top;padding:0;border-radius:.7vw;background:#2D3F54}
 table.g td.we{background:#3a4f68}
 table.g td.out{background:#223245}
 table.g td.out.we{background:#283a50}
 table.g td.today{background:#00D4C6;color:#032624}
-.cell{overflow:hidden;position:relative;box-sizing:border-box;padding:.5vw .6vw 1.6vw;border-radius:.7vw}
+.cell{position:relative;box-sizing:border-box;padding:.5vw .6vw 1.6vw;border-radius:.7vw}
 .num{position:absolute;right:.7vw;bottom:.45vw;font-size:1.3vw;font-weight:700;line-height:1;margin:0}
 .evs{margin-left:0}
 .evs .e:first-child{margin-top:.05vw}
@@ -27,13 +27,22 @@ td.out .num{color:#52647A}
 .e{font-size:1.02vw;line-height:1.2;max-height:3.8em;overflow:hidden;border-left:.25vw solid #ff8a65;padding-left:.4vw;margin-top:.2vw}
 .e i{font-style:normal;color:#ff8a65;margin-right:.35vw;white-space:nowrap}
 .e.ad{background:#028183;color:#ffffff;border-left-color:#028183;border-radius:.3vw}
-.e.ad2{background:#0b4f66;color:#bfe6e6;border-left-color:#0b4f66}
+.e.ad2{background:rgba(11,79,102,.7);color:#bfe6e6;border-left-color:rgba(11,79,102,.7)}
+.e.ad2.l0{background:rgba(11,79,102,.7);border-left-color:rgba(11,79,102,.7);color:#bfe6e6}
+.e.ad2.l1{background:rgba(14,98,86,.7);border-left-color:rgba(14,98,86,.7);color:#c4efe3}
+.e.ad2.l2{background:rgba(34,72,128,.7);border-left-color:rgba(34,72,128,.7);color:#c9dcf5}
+.e.ad2.sp{background:none;border-left-color:transparent;visibility:hidden}
+.e.ad2.cl{margin-left:-1.1vw;padding-left:1.5vw;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.e.ad2.cr{margin-right:-.6vw;border-top-right-radius:0;border-bottom-right-radius:0}
 .e.past{opacity:.45}
 td.today .e.past{opacity:.65}
 .more{position:absolute;left:.7vw;bottom:.45vw;font-size:1vw;line-height:1;color:#9fb2c6;margin:0}
 td.today .e{border-left-color:#c2432b}
 td.today .e i{color:#032624;font-weight:700}
-td.today .e.ad,td.today .e.ad2{background:#032624;color:#00D4C6;border-left-color:#032624}
+td.today .e.ad{background:#032624;color:#00D4C6;border-left-color:#032624}
+td.today .e.ad2.l0{background:rgba(3,38,36,.7);color:#00D4C6;border-left-color:rgba(3,38,36,.7)}
+td.today .e.ad2.l1{background:rgba(2,52,40,.7);color:#00D4C6;border-left-color:rgba(2,52,40,.7)}
+td.today .e.ad2.l2{background:rgba(5,35,72,.7);color:#00D4C6;border-left-color:rgba(5,35,72,.7)}
 td.today .more{color:#032624}
 td.pastday .cell:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:.7vw;background-color:rgba(150,158,168,.30);background-image:-webkit-repeating-linear-gradient(-45deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0,rgba(255,255,255,.26) .09vw,rgba(255,255,255,0) .09vw,rgba(255,255,255,0) .5vw)}
 #notice{display:none;position:fixed;left:50%;top:50%;z-index:10;width:40vw;height:37vw;margin-left:-20vw;margin-top:-18.5vw;background:url(swirl.png) center center no-repeat;-webkit-background-size:contain;background-size:contain}
@@ -89,6 +98,7 @@ var DAYS=["Pon","Uto","Sre","\u010cet","Pet","Sub","Ned"];
 var MONTHS=["januar","februar","mart","april","maj","jun","jul","avgust","septembar","oktobar","novembar","decembar"];
 var FULL=["Nedelja","Ponedeljak","Utorak","Sreda","\u010cetvrtak","Petak","Subota"];
 function pad(n){return n<10?"0"+n:""+n}
+function parseDate(k){var a=k.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
 function key(dt){return dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate())}
 function startOfDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())}
 function addDays(dt,n){var x=startOfDay(dt);x.setDate(x.getDate()+n);return x}
@@ -109,7 +119,22 @@ function render(){
   }
   var adSet={};
   for(var q=0;q<EVENTS.length;q++){if(EVENTS[q].time==="All day")adSet[EVENTS[q].date+"|"+EVENTS[q].name]=1}
-  for(var k in byDay){byDay[k].sort(function(x,y){var a=x.time==="All day"?"00:00":x.time,b=y.time==="All day"?"00:00":y.time;return a<b?-1:(a>b?1:0)})}
+  function isMulti(dk,nm){var dd=parseDate(dk);return !!(adSet[key(addDays(dd,-1))+"|"+nm]||adSet[key(addDays(dd,1))+"|"+nm])}
+  function sk(ev){return ev.time==="All day"?"!"+(isMulti(ev.date,ev.name)?"0":"1")+ev.name:ev.time}
+  var byName={},runs=[],runAt={};
+  for(var q2 in adSet){var pr=q2.split("|");(byName[pr[1]]=byName[pr[1]]||[]).push(pr[0])}
+  for(var nm in byName){var ds=byName[nm].sort(),st0=0;
+    for(var di=1;di<=ds.length;di++){
+      if(di===ds.length||key(addDays(parseDate(ds[di-1]),1))!==ds[di]){
+        if(di-st0>=2)runs.push({name:nm,s:ds[st0],e:ds[di-1],lane:0});
+        st0=di}}}
+  runs.sort(function(a,b){return a.s<b.s?-1:(a.s>b.s?1:(a.name<b.name?-1:1))});
+  for(var ri=0;ri<runs.length;ri++){var lane=0;
+    for(;;){var clash=false;
+      for(var rj=0;rj<ri;rj++){if(runs[rj].lane===lane&&runs[rj].s<=runs[ri].e&&runs[ri].s<=runs[rj].e){clash=true;break}}
+      if(!clash)break;lane++}
+    runs[ri].lane=lane}
+  for(var k in byDay){byDay[k].sort(function(x,y){var a=sk(x),b=sk(y);return a<b?-1:(a>b?1:0)})}
   var first=new Date(now.getFullYear(),now.getMonth(),1);
   var offset=(first.getDay()+6)%7;
   var start=addDays(first,-offset);
@@ -130,12 +155,20 @@ function render(){
       if(dk===tk)cls+=" today";
       if(dk<tk)cls+=" pastday";
       var list=byDay[dk]||[], body="";
+      var cov=[],maxL=-1;
+      for(var ru=0;ru<runs.length;ru++){if(runs[ru].s<=dk&&dk<=runs[ru].e){cov[runs[ru].lane]=runs[ru];if(runs[ru].lane>maxL)maxL=runs[ru].lane}}
+      for(var L=0;L<=maxL;L++){
+        var rn=cov[L];
+        if(!rn){body+='<div class="e ad2 sp">&nbsp;</div>';continue}
+        var cl=x>0&&rn.s<dk, cr=x<6&&dk<rn.e;
+        body+='<div class="e ad ad2 l'+(L%3)+(cl?' cl':'')+(cr?' cr':'')+'">'+(cl?'&nbsp;':rn.name)+'</div>';
+      }
       var shown=list.length;
       for(var j=0;j<shown;j++){
         var ev=list[j], ad=ev.time==="All day";
-        var multi=ad&&(adSet[key(addDays(d,-1))+"|"+ev.name]||adSet[key(addDays(d,1))+"|"+ev.name]);
+        if(ad&&isMulti(dk,ev.name))continue;
         var past=(dk===tk&&!ad&&(ev.end||ev.time)<nowKey);
-        body+='<div class="e'+(ad?' ad':'')+(multi?' ad2':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
+        body+='<div class="e'+(ad?' ad':'')+(past?' past':'')+'">'+(ad?'':'<i>'+ev.time+'</i>')+ev.name+'</div>';
       }
       if(list.length>shown){body+='<div class="more">+'+(list.length-shown)+' more</div>'}
       html+='<td class="'+cls+'"><div class="cell" style="height:'+ch+'px"><div class="num">'+d.getDate()+'</div><div class="evs">'+body+'</div></div></td>';
@@ -147,10 +180,12 @@ function render(){
   var cells=document.getElementsByClassName("cell");
   for(var c=0;c<cells.length;c++){
     var cell=cells[c], hidden=0, more=null;
-    while(cell.scrollHeight>cell.clientHeight+1){
+    var evsEl=cell.getElementsByClassName("evs")[0];
+    while(evsEl.offsetTop+evsEl.offsetHeight+1.6*u>cell.clientHeight+1){
       var es=cell.getElementsByClassName("e");
       if(es.length<=1)break;
       var last=es[es.length-1];
+      for(var z=es.length-1;z>=0;z--){if(es[z].className.indexOf("ad2")<0){last=es[z];break}}
       last.parentNode.removeChild(last);
       hidden++;
       if(!more){more=document.createElement("div");more.className="more";cell.getElementsByClassName("evs")[0].appendChild(more)}
