@@ -123,9 +123,24 @@
    "end": "15:00"
   },
   {
+   "date": "2026-12-11",
+   "time": "All day",
+   "name": "🎂 Deki"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "All day",
+   "name": "🎂 Uroš"
+  },
+  {
    "date": "2026-12-14",
    "time": "All day",
    "name": "Porez za pausal"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "All day",
+   "name": "🎂Peci"
   },
   {
    "date": "2026-12-14",
@@ -191,6 +206,11 @@
   },
   {
    "date": "2026-12-21",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
+   "date": "2026-12-21",
    "time": "14:30",
    "name": "Sportic",
    "end": "15:00"
@@ -201,14 +221,29 @@
    "name": "Mama na odmoru"
   },
   {
+   "date": "2026-12-22",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
    "date": "2026-12-23",
+   "time": "All day",
+   "name": "Mama na odmoru"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
+   "date": "2026-12-24",
    "time": "All day",
    "name": "Mama na odmoru"
   },
   {
    "date": "2026-12-24",
    "time": "All day",
-   "name": "Mama na odmoru"
+   "name": "Tata na odmoru"
   },
   {
    "date": "2026-12-24",
@@ -220,6 +255,11 @@
    "date": "2026-12-25",
    "time": "All day",
    "name": "Mama na odmoru"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "All day",
+   "name": "Tata na odmoru"
   },
   {
    "date": "2026-12-25",
@@ -239,14 +279,29 @@
    "name": "Mama na odmoru"
   },
   {
+   "date": "2026-12-26",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
    "date": "2026-12-27",
+   "time": "All day",
+   "name": "Mama na odmoru"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
+   "date": "2026-12-28",
    "time": "All day",
    "name": "Mama na odmoru"
   },
   {
    "date": "2026-12-28",
    "time": "All day",
-   "name": "Mama na odmoru"
+   "name": "Tata na odmoru"
   },
   {
    "date": "2026-12-28",
@@ -260,14 +315,29 @@
    "name": "Mama na odmoru"
   },
   {
+   "date": "2026-12-29",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
    "date": "2026-12-30",
+   "time": "All day",
+   "name": "Mama na odmoru"
+  },
+  {
+   "date": "2026-12-30",
+   "time": "All day",
+   "name": "Tata na odmoru"
+  },
+  {
+   "date": "2026-12-31",
    "time": "All day",
    "name": "Mama na odmoru"
   },
   {
    "date": "2026-12-31",
    "time": "All day",
-   "name": "Mama na odmoru"
+   "name": "Tata na odmoru"
   },
   {
    "date": "2026-12-31",
