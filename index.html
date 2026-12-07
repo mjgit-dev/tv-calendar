@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TV Kalendar v31</title>
+<title>TV Kalendar v32</title>
 <style>
 /* Written for old TV browsers: no CSS variables, no grid, no flex gap. Colors: bg #0f1419, panel #182029, text #f2f5f7, muted #9fb2c6, accent #ff8a65 */
 html,body{height:100%;margin:0;padding:0}
@@ -261,16 +261,16 @@ function fxBuild(c){
 }
 function fxTick(){
   var now=new Date().getTime(),dt=(now-fxLast)/1000;if(dt>.5)dt=.5;fxLast=now;
-  var W=window.innerWidth,H=window.innerHeight,T=(now-fxT0)/1000,i,p,tr;
+  var W=window.innerWidth,H=window.innerHeight,T=(now-fxT0)/1000*.6,i,p,tr;
   for(i=0;i<fxParts.length;i++){p=fxParts[i];
-    if(p.k==="cloud"||p.k==="fog"){p.x+=p.vx*dt;if(p.x>W)p.x=-p.w;tr="translate("+Math.round(p.x)+"px,"+Math.round(p.y)+"px)";}
-    else if(p.k==="rain"){p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>H*.3){p.y=-p.h;p.x=Math.random()*W*1.05}
+    if(p.k==="cloud"||p.k==="fog"){p.x+=p.vx*dt*.5;if(p.x>W)p.x=-p.w;tr="translate("+Math.round(p.x)+"px,"+Math.round(p.y)+"px)";}
+    else if(p.k==="rain"){p.x+=p.vx*dt*.75;p.y+=p.vy*dt*.75;if(p.y>H*.3){p.y=-p.h;p.x=Math.random()*W*1.05}
       tr="translate("+Math.round(p.x)+"px,"+Math.round(p.y)+"px) rotate(10deg)";p.el.style.opacity=p.o}
-    else if(p.k==="snow"){p.y+=p.vy*dt;if(p.y>H*.3){p.y=-p.h;p.x0=Math.random()*W}
+    else if(p.k==="snow"){p.y+=p.vy*dt*.6;if(p.y>H*.3){p.y=-p.h;p.x0=Math.random()*W}
       tr="translate("+Math.round(p.x0+Math.sin(T*p.f+p.ph)*p.amp)+"px,"+Math.round(p.y)+"px)"}
     else if(p.k==="glow"){var g=Math.sin(T*.9);tr="translate("+Math.round(W-p.w*.73)+"px,"+Math.round(-p.w*.41)+"px) scale("+(1.03+.07*g).toFixed(3)+")";p.el.style.opacity=(.92+.08*g).toFixed(2)}
     else if(p.k==="spark"){tr="translate("+Math.round(p.x)+"px,"+Math.round(p.y)+"px)";var o=Math.sin(T*p.f+p.ph);p.el.style.opacity=o>0?(o*.9).toFixed(2):0}
-    else if(p.k==="flash"){var ph=(T%9)/9,o2=0;if(ph>.88&&ph<.9)o2=.16;else if(ph>.93&&ph<.95)o2=.1;p.el.style.opacity=o2;tr="translate(0px,0px)"}
+    else if(p.k==="flash"){var ph=((T/.6)%12)/12,o2=0;if(ph>.88&&ph<.9)o2=.16;else if(ph>.93&&ph<.95)o2=.1;p.el.style.opacity=o2;tr="translate(0px,0px)"}
     p.el.style.webkitTransform=tr;p.el.style.transform=tr;
   }
 }
