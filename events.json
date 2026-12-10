@@ -253,6 +253,12 @@
    "name": "Tata na odmoru"
   },
   {
+   "date": "2026-12-23",
+   "time": "07:00",
+   "name": "Rodja pocetak terapije",
+   "end": "10:00"
+  },
+  {
    "date": "2026-12-24",
    "time": "All day",
    "name": "Mama na odmoru"
