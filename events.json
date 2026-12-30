@@ -379,6 +379,13 @@
   },
   {
    "date": "2027-01-04",
+   "time": "11:00",
+   "name": "CT, Cvijiceva 42, Euromedik",
+   "end": "12:00",
+   "info": "Цвијићева 42 Belgrade, Serbia"
+  },
+  {
+   "date": "2027-01-04",
    "time": "14:30",
    "name": "Sportic",
    "end": "15:00"
